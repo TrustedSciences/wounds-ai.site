@@ -16,7 +16,7 @@ MARK = ('<svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true">'
 
 CARET = '<svg class="caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
 
-SOLUTION_PAGES = {'evidence', 'platform', 'solutions', 'woundeye', 'woundeye-health-plans', 'pressure-ulcer-study', 'wound-liability'}
+SOLUTION_PAGES = {'evidence', 'platform', 'solutions', 'woundeye', 'woundeye-health-plans', 'woundeye-ma-seen-late', 'woundeye-ma-at-home', 'pressure-ulcer-study', 'wound-liability'}
 
 EXT = ' target="_blank" rel="noopener"'
 EVIDENCE_PAGES = {'evidence', 'pressure-ulcer-study', 'wound-liability'}
@@ -30,7 +30,7 @@ def header(active):
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="Wound Solutions AI, home"><img class="brand-logo" src="assets/img/wsa-logo.webp" alt="Wound Solutions AI" width="186" height="44"></a>
+    <a class="brand" href="index.html" aria-label="Wound Solutions AI, home"><img class="brand-logo" src="assets/img/wsa-logo-light.webp" alt="Wound Solutions AI" width="186" height="44"></a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" id="site-nav" aria-label="Main">
       <a href="index.html"{cur('index')}>Home</a>
@@ -65,7 +65,7 @@ def header(active):
             <p class="drop-head">Case studies</p>
             <a href="evidence.html#amg-greenwood"><strong>AMG Specialty Hospital, Greenwood</strong><span>LTACH nursing time study</span></a>
             <a href="evidence.html#amg-lafayette"><strong>AMG Specialty Hospital, Lafayette</strong><span>18% payroll savings</span></a>
-            <a href="https://woundrounds.com/wp-content/uploads/2012/11/ROI-Case-Study_Increasing-Revenues-Final.pdf"{EXT}><strong>Burgess Square Healthcare Centre</strong><span>Over $18,000 less overtime nursing cost (PDF)</span></a>
+            <a href="evidence.html#burgess"><strong>Burgess Square Healthcare Centre</strong><span>Over $18,000 less overtime nursing cost</span></a>
             <a href="evidence.html#acadia"><strong>Acadia St. Landry Guest Home</strong><span>Growing census through wound care</span></a>
             <p class="drop-head" style="margin-top:1rem">Research</p>
             <a href="wound-liability.html"{cur('wound-liability')}><strong>Wounds and liability</strong><span>What public claims data says about post-acute care</span></a>
@@ -164,7 +164,7 @@ def page(slug, title, desc, body):
 </body>
 </html>
 '''
-    with open(os.path.join(OUT, f'{slug}.html'), 'w') as f:
+    with open(os.path.join(OUT, f'{slug}.html'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(html)
 
 def cta(heading='See it with one of your own wounds.', text='Bring a de-identified wound photograph to a thirty-minute demonstration and watch it assessed.', btn='Request a demo'):
@@ -506,7 +506,7 @@ def build():
   </div>
 </section>
 
-<section class="section flow-intro" id="how-it-fits">
+<section class="section flow-intro ink home-ink" id="how-it-fits">
   <div class="wrap">
     <div class="section-head" style="margin-bottom:2rem">
       <h2>One wound, one record, three layers of care</h2>
@@ -518,17 +518,14 @@ def build():
   </div>
 </section>
 
-<section class="section slate">
+<section class="section ink home-ink">
   <div class="wrap">
     <div class="section-head">
       <h2>Efficient and effective</h2>
       <div>
         <p class="lede">We help care teams deliver better outcomes for complex wounds, and reduce risk and liability for the organizations they work for. Precision wound assessment, care optimization and a clinical oversight team support workflows that last.</p>
-        <p class="muted">Our commitment is to patient care and to the well-being of providers and their organizations.</p>
+        <p class="lede mt-1">Our commitment is to patient care and to the well-being of providers and their organizations.</p>
       </div>
-    </div>
-    <div class="photo-band mt-3">
-      {photo('bedside-care', 'A nurse tending to a patient at the bedside, with dressing supplies laid out on a tray', 'Precision wound assessment starts at the bedside.', '12/5')}
     </div>
     <dl class="pillars">
       <div><dt>Clinical</dt><dd>Improve wound care quality with real-time data, clinical tools and team oversight.</dd></div>
@@ -749,28 +746,24 @@ def build():
         <h3>AMG Specialty Hospital, Greenwood</h3>
         <p>The CEO ran a nursing time study comparing wound care nursing time before and after implementing WoundRounds.</p>
         <blockquote>&ldquo;Our wound care has improved with WoundRounds.&rdquo; <cite>Jennifer Wallace, RN, BSN, CEO</cite></blockquote>
-        <a href="{LEARN}"{EXT}>Read the case study</a>
       </article>
       <article class="case" id="amg-lafayette">
         <p class="case-where">LTACH &middot; Lafayette, Louisiana</p>
         <h3>AMG Specialty Hospital, Lafayette</h3>
         <p>Following its sister hospital&rsquo;s time study, the facility ran a payroll analysis of its own.</p>
         <blockquote>&ldquo;Our payroll reflects an 18% savings after implementing WoundRounds.&rdquo; <cite>Mary Bollich, BSN, Chief Nursing Officer</cite></blockquote>
-        <a href="{LEARN}"{EXT}>Read the case study</a>
       </article>
       <article class="case" id="burgess">
         <p class="case-where">Skilled nursing &middot; Westmont, Illinois</p>
         <h3>Burgess Square Healthcare Centre</h3>
         <p>A US News Best Nursing Home grew census while cutting more than $18,000 in annual overtime wound nursing costs.</p>
         <blockquote>&ldquo;Our ROI on annual overtime nursing expenses alone outweighs the cost of our wound management solution.&rdquo; <cite>John Vrba, CEO</cite></blockquote>
-        <a href="https://woundrounds.com/wp-content/uploads/2012/11/ROI-Case-Study_Increasing-Revenues-Final.pdf"{EXT}>Read the case study (PDF)</a>
       </article>
       <article class="case" id="acadia">
         <p class="case-where">Skilled nursing &middot; Church Point, Louisiana</p>
         <h3>Acadia St. Landry Guest Home</h3>
         <p>A four-star facility set out to grow patient census by improving the efficiency and reputation of its wound care.</p>
         <blockquote>&ldquo;WoundRounds is providing great clinical and economic outcomes to our facility.&rdquo; <cite>Brian Hensgens, Administrator</cite></blockquote>
-        <a href="{LEARN}"{EXT}>Read the case study</a>
       </article>
     </div>
   </div>
@@ -1066,7 +1059,7 @@ def build():
     # ---------- WOUNDEYE
     page('woundeye', 'WoundEye | Wound capture and care coordination at home',
          'WoundEye lets a patient or carer photograph a wound on their own mobile device. WoundAI offers a first read and a clinician confirms it the same day.', f'''
-<div class="wrap subnav" aria-label="WoundEye"><span>WoundEye:</span><a href="woundeye.html" aria-current="page">How it works</a><a href="woundeye-health-plans.html">For health plans</a><a href="#privacy">Privacy</a><a href="#integrations">Integrations</a><div class="nav-drop sub-drop"><button type="button" aria-expanded="false" aria-haspopup="true">Learn more {CARET}</button><div class="drop-panel drop-docs"><div class="drop-col"><p class="drop-head">Brochures for Medicare Advantage plans (PDF)</p><a href="assets/docs/woundeye-medicare-advantage-brochure-1.pdf" target="_blank" rel="noopener"><strong>The wound that costs the most is the one nobody saw in time</strong><span>One-page brochure &middot; PDF, 2.8 MB</span></a><a href="assets/docs/woundeye-medicare-advantage-brochure-2.pdf" target="_blank" rel="noopener"><strong>Catch the wound at home, before it becomes a claim</strong><span>One-page brochure &middot; PDF, 1.8 MB</span></a></div></div></div></div>
+<div class="wrap subnav" aria-label="WoundEye"><span>WoundEye:</span><a href="woundeye.html" aria-current="page">How it works</a><a href="woundeye-health-plans.html">For health plans</a><a href="#privacy">Privacy</a><a href="#integrations">Integrations</a><div class="nav-drop sub-drop"><button type="button" aria-expanded="false" aria-haspopup="true">Learn more {CARET}</button><div class="drop-panel drop-docs"><div class="drop-col"><p class="drop-head">Medicare Advantage brochures, explained</p><a href="woundeye-ma-seen-late.html"><strong>The wound that costs the most is the one nobody saw in time</strong><span>Brochure 1: two paths for the same wound</span></a><a href="woundeye-ma-at-home.html"><strong>Catch the wound at home, before it becomes a claim</strong><span>Brochure 2: how it works, step by step</span></a></div></div></div></div>
 <section class="title-page">
   <div class="wrap title-grid">
     <div>
@@ -1076,7 +1069,7 @@ def build():
         <p>Most chronic wounds are first noticed at home, by family. WoundEye turns that moment into an assessment: one photo, two taps on a body map, a few plain questions, and a clinician&rsquo;s answer the same day. No clinic visit, no special camera, no kit.</p>
       </div>
       <div class="btn-row"><a class="btn btn-ink" href="contact.html">Request a WoundEye demo</a><a class="btn btn-line" href="woundeye-health-plans.html">For health plans</a></div>
-      <p class="doc-inline">Brochures for health plans (PDF): <a href="assets/docs/woundeye-medicare-advantage-brochure-1.pdf" target="_blank" rel="noopener">The wound that costs the most</a> &middot; <a href="assets/docs/woundeye-medicare-advantage-brochure-2.pdf" target="_blank" rel="noopener">Catch the wound at home</a></p>
+      <p class="doc-inline">Brochures for health plans: <a href="woundeye-ma-seen-late.html">The wound that costs the most</a> &middot; <a href="woundeye-ma-at-home.html">Catch the wound at home</a></p>
       <p class="doc-inline">Visit the WoundEye website: <a href="https://woundeye.com/" target="_blank" rel="noopener">woundeye.com</a></p>
     </div>
     <figure class="figure">
@@ -1182,7 +1175,7 @@ def build():
       <a href="{B1}" target="_blank" rel="noopener"><span class="doc-ico">PDF</span><span><b>The wound that costs the most is the one nobody saw in time</b><small>One-page brochure for Medicare Advantage plans &middot; 2.8 MB</small></span></a>
       <a href="{B2}" target="_blank" rel="noopener"><span class="doc-ico">PDF</span><span><b>Catch the wound at home, before it becomes a claim</b><small>One-page brochure for Medicare Advantage plans &middot; 1.8 MB</small></span></a>
     </div>"""
-    LM = f'<div class="nav-drop sub-drop"><button type="button" aria-expanded="false" aria-haspopup="true">Learn more {CARET}</button><div class="drop-panel drop-docs"><div class="drop-col"><p class="drop-head">Brochures for Medicare Advantage plans (PDF)</p><a href="{B1}" target="_blank" rel="noopener"><strong>The wound that costs the most is the one nobody saw in time</strong><span>One-page brochure &middot; PDF, 2.8 MB</span></a><a href="{B2}" target="_blank" rel="noopener"><strong>Catch the wound at home, before it becomes a claim</strong><span>One-page brochure &middot; PDF, 1.8 MB</span></a></div></div></div>'
+    LM = f'<div class="nav-drop sub-drop"><button type="button" aria-expanded="false" aria-haspopup="true">Learn more {CARET}</button><div class="drop-panel drop-docs"><div class="drop-col"><p class="drop-head">Medicare Advantage brochures, explained</p><a href="woundeye-ma-seen-late.html"><strong>The wound that costs the most is the one nobody saw in time</strong><span>Brochure 1: two paths for the same wound</span></a><a href="woundeye-ma-at-home.html"><strong>Catch the wound at home, before it becomes a claim</strong><span>Brochure 2: how it works, step by step</span></a></div></div></div>'
     def fn(n, first=False):
         return f'<sup class="fn"><a href="#ref-{n}"' + (f' id="r{n}"' if first else '') + f'>{n}</a></sup>'
     page('woundeye-health-plans', 'WoundEye for Medicare Advantage plans | Wound Solutions AI',
@@ -1360,6 +1353,174 @@ def build():
 "<script src="assets/flow.js"></script>
 """)
 
+    # ---------- MA BROCHURE PAGES (one per brochure: animated diagram + the brochure explained)
+    CUR = ' aria-current="page"'
+    SUBNAV_MA = lambda cur: ('<div class="wrap subnav" aria-label="WoundEye"><span>WoundEye:</span><a href="woundeye.html">How it works</a><a href="woundeye-health-plans.html">For health plans</a>'
+        + '<a href="woundeye-ma-seen-late.html"' + (CUR if cur == 1 else '') + '>Brochure 1: Seen in time</a>'
+        + '<a href="woundeye-ma-at-home.html"' + (CUR if cur == 2 else '') + '>Brochure 2: Catch it at home</a>' + LM + '</div>')
+    MA_PRIVACY = """<section class="section" id="privacy">
+  <div class="wrap article">
+    <h2>Privacy and security, by design</h2>
+    <ul>
+      <li>Encrypted in transit and at rest.</li>
+      <li>Access by role and relationship, enforced in the database, not the screen.</li>
+      <li>An immutable audit trail of every change, readable only by administrators.</li>
+      <li>Photographs never pass through a third-party AI service.</li>
+      <li>Emails carry no patient details; exports go by scoped API key.</li>
+      <li>A Business Associate Agreement is available.</li>
+    </ul>
+  </div>
+</section>"""
+    def ma_next(pdf, name, size):
+        return f"""<section class="section paper" id="next-step">
+  <div class="wrap title-grid" style="align-items:start">
+    <div>
+      <h2>See it with your own members</h2>
+      <p class="lede mt-1">A thirty-minute live demonstration of the member and clinician workflow, then a scoped pilot inside one care-management program, measuring what changes.</p>
+      <div class="btn-row"><a class="btn btn-ink" href="contact.html">Book a demonstration</a><a class="btn btn-line" href="mailto:hello@woundeye.com">hello@woundeye.com</a></div>
+    </div>
+    <div class="doc-links">
+      <p class="doc-head">Download this brochure</p>
+      <a href="{pdf}" target="_blank" rel="noopener"><span class="doc-ico">PDF</span><span><b>{name}</b><small>One-page brochure for Medicare Advantage plans &middot; {size}</small></span></a>
+    </div>
+  </div>
+</section>"""
+    MA_SOURCES = lambda items: '<section class="section" style="border-bottom:0"><div class="wrap"><h2 style="font-size:1.4rem">Sources</h2><ol class="references mt-1">' + ''.join(f'<li id="ref-{n}">{t}</li>' for n, t in items) + '</ol><p class="small mt-2">WoundEye is an application that connects members with a licensed wound-care clinician. The app itself does not diagnose, treat, cure or prevent disease; every assessment is made by the reviewing clinician. WoundEye is a product of Wound Solutions AI LLC.</p></div></section>'
+    SRC_JAMA20 = 'Li, Qi, Werner, <i>JAMA Network Open</i>, 2020 (home health visits after hospital discharge, 2016 Medicare data).'
+    SRC_RICE = 'Rice et al., <i>Diabetes Care</i>, 2014 (cost of diabetic foot ulcers to Medicare).'
+    SRC_CREAGER = 'Creager et al., <i>Circulation</i>, 2021 (non-traumatic amputations).'
+    SRC_CARTER = 'Carter, Fife, Nusgart et al., <i>Journal of Medical Economics</i>, 2023 (Medicare wound prevalence and cost, 2019; cost is the study&rsquo;s high estimate, counting care where a wound was a primary or secondary diagnosis).'
+    SRC_BRENNAN = 'Brennan et al., <i>JAMA Network Open</i>, 2022 (Medicare beneficiaries hospitalized with diabetic foot ulcers, 2013&ndash;2014).'
+
+    page('woundeye-ma-seen-late', 'The wound that costs the most is the one nobody saw in time | WoundEye for Medicare Advantage',
+         'Brochure 1 for Medicare Advantage plans, explained: the same wound seen late or seen the same day with WoundEye.', f"""
+{SUBNAV_MA(1)}
+<section class="title-page compact">
+  <div class="wrap">
+    <p class="kicker">Brochure 1 &middot; A note for Medicare Advantage plans</p>
+    <h1>The wound that costs the most is the one nobody saw in time</h1>
+    <div class="abstract">
+      <p>10.5 million Medicare beneficiaries have a wound.{fn(1,True)} Between visits, the only person who sees it is whoever is at home. WoundEye gives that person a way to get a clinician&rsquo;s eye on it the same day.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="stats" style="margin-top:0">
+      <div class="stat"><div class="v">46%</div><p>of Medicare patients discharged to home health get no home health visit within 14 days.{fn(2,True)}</p></div>
+      <div class="stat"><div class="v">$11,710</div><p>added health care cost per year for a Medicare patient with a diabetic foot ulcer.{fn(3,True)}</p></div>
+      <div class="stat"><div class="v">150,000</div><p>non-traumatic leg amputations in the US each year, most of them in people with diabetes.{fn(4,True)}</p></div>
+      <div class="stat"><div class="v">$67 billion</div><p>Medicare&rsquo;s wound care spending in 2019, at the study&rsquo;s high estimate.{fn(1)}</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section paper" id="two-paths">
+  <div class="wrap flow-wide">
+    <h2 class="flow-title">Two paths for the same wound</h2>
+    <p class="flow-intro-text">Every wound below starts the same way, small and at home. Watch it travel the usual path, where nobody clinical sees it until it becomes an episode, and the WoundEye path, where a licensed clinician sees it the same day.</p>
+    {FLOW_MA}
+  </div>
+</section>
+
+<section class="section" id="first-person">
+  <div class="wrap article">
+    <h2>The first person to see a wound is usually someone at home</h2>
+    <p class="lede">A pressure injury on a heel, or an ulcer on the sole of a diabetic foot, does not announce itself.</p>
+    <p>It starts small, at home, and the people around it are a spouse, a daughter, a home-health aide. By the time it reaches a clinic it has often become the episode every plan knows: an admission, a surgery, sometimes an amputation. Medicare spent as much as $67 billion on wound care in 2019, and the expensive part is almost always the late part.{fn(1)}</p>
+    <p>WoundEye changes where the first look happens. A member or caregiver photographs the wound on whatever mobile device they already own, marks the spot on a body map, and answers a few plain questions. A licensed wound-care clinician reviews the photograph and writes the assessment, and that assessment becomes the record. The member gets an answer in plain language the same day. The care manager sees the same record, with a photo timeline and a trend line, and the clinician&rsquo;s note when a wound is getting worse.</p>
+    <blockquote class="pull">No clinic visit, no special camera, no kit. The wound gets seen while it is still small enough to be cheap.</blockquote>
+  </div>
+</section>
+
+<section class="section paper" id="for-a-plan">
+  <div class="wrap">
+    <div class="section-head"><h2>What that does for a plan</h2><p class="lede">It takes the first wound assessment out of the clinic and puts it in the home, which is where your highest-risk members already are: post-discharge, and in rural counties.</p></div>
+    <div class="ma-plan-grid">
+      <div><h3>A signed record</h3><p>A wound record with a licensed clinician&rsquo;s sign-off on every assessment, and an audit trail written by the database.</p></div>
+      <div><h3>Connected to what you run</h3><p>Structured export in FHIR R4, JSON and CSV, a pull API with signed webhooks, and PDF reports ready for the chart.</p></div>
+      <div><h3>Priced to the plan</h3><p>Pricing is per member per month, scaled to the size of the plan.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="steps">
+  <div class="wrap">
+    <div class="section-head"><h2>How a wound moves through WoundEye</h2></div>
+    <ol class="steps">
+      <li><div><h3>Photograph</h3><p>A guided photograph on a mobile device, then two taps on a body map to mark the spot.</p></div></li>
+      <li><div><h3>Assess</h3><p>A licensed wound-care clinician reviews it, writes the assessment, and sets the follow-up. The record shows who decided.</p></div></li>
+      <li><div><h3>Track</h3><p>The photo timeline and measurements build visit by visit. Reports go to the care team as PDF, FHIR or CSV.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+{MA_PRIVACY}
+{ma_next(B1, 'The wound that costs the most is the one nobody saw in time', '2.8 MB')}
+{MA_SOURCES([(1, SRC_CARTER), (2, SRC_JAMA20), (3, SRC_RICE), (4, SRC_CREAGER)])}
+<script src="assets/flow.js"></script>
+""")
+
+    page('woundeye-ma-at-home', 'Catch the wound at home, before it becomes a claim | WoundEye for Medicare Advantage',
+         'Brochure 2 for Medicare Advantage plans, explained: capture, locate, assess and respond, and four reasons WoundEye fits a plan.', f"""
+{SUBNAV_MA(2)}
+<section class="title-page compact">
+  <div class="wrap">
+    <p class="kicker">Brochure 2 &middot; For Medicare Advantage plans</p>
+    <h1>Catch the wound at home, before it becomes a claim</h1>
+    <div class="abstract">
+      <p>WoundEye lets members and family caregivers photograph a wound on any mobile device and get a licensed wound-care clinician&rsquo;s assessment back the same day. Small wounds get seen early, and care managers see them too.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="stats" style="margin-top:0">
+      <div class="stat"><div class="v">46%</div><p>of Medicare patients discharged to home health get no home health visit within 14 days.{fn(1,True)}</p></div>
+      <div class="stat"><div class="v">$11,710</div><p>added health care cost per year for a Medicare patient with a diabetic foot ulcer.{fn(2,True)}</p></div>
+      <div class="stat"><div class="v">17.6%</div><p>of Medicare patients hospitalized with a diabetic foot ulcer lost a leg or died within 30 days.{fn(3,True)}</p></div>
+      <div class="stat"><div class="v">150,000</div><p>non-traumatic leg amputations in the US each year, most of them in people with diabetes.{fn(4,True)}</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section paper" id="how-it-works">
+  <div class="wrap flow-wide">
+    <h2 class="flow-title">How it works</h2>
+    <p class="flow-intro-text">Four steps from the kitchen table to a clinician-signed record. Watch photos move from members&rsquo; homes to the plan&rsquo;s record, and select any step or box to read about it.</p>
+    {FLOW_MA2}
+  </div>
+  <div class="wrap mt-3">
+    <ol class="steps">
+      <li><div><h3>Capture</h3><p>The member or caregiver photographs the wound on a mobile device. Image metadata is stripped; the photo goes to secure storage.</p></div></li>
+      <li><div><h3>Locate</h3><p>Two taps on a clinical body map, region then zone, so the same site is tracked visit after visit.</p></div></li>
+      <li><div><h3>Assess</h3><p>A licensed wound-care clinician reviews the photograph and its location and assesses type, severity and stage.</p></div></li>
+      <li><div><h3>Respond</h3><p>The clinician completes the structured assessment, gives the member guidance and sets follow-up. The record shows who decided.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="why">
+  <div class="wrap">
+    <div class="section-head"><h2>Four reasons it fits a plan</h2></div>
+    <div class="reasons">
+      <div><h3>Reach the wound before the expensive episode</h3><p>A diabetic foot ulcer or pressure injury noticed late can become an admission, a surgery or an amputation. Medicare spent as much as $67 billion on wound care in 2019.{fn(5,True)} WoundEye brings a clinician&rsquo;s assessment to the wound while it is still small.</p></div>
+      <div><h3>Reach members where they are</h3><p>No clinic visit, no special camera, no kit. A member or caregiver takes a guided photo on a mobile device, tags the site on a body map and records pain in plain language. It fits home-based care, post-discharge follow-up and rural members with no wound clinic nearby.</p></div>
+      <div><h3>Support care coordination and member experience</h3><p>Every wound has a photo timeline, a measurement trend and a licensed clinician&rsquo;s sign-off on the record. When a wound is getting worse, the reviewing clinician flags it for the care manager.</p></div>
+      <div><h3>Plug into care management</h3><p>Structured export in FHIR R4, JSON and CSV, a pull API and signed webhooks, and PDF reports ready for the chart. Clinicians see their caseload by organization and facility; care managers get the member&rsquo;s whole wound history in one place. PMPM pricing scaled to plan size.</p></div>
+    </div>
+  </div>
+</section>
+
+{MA_PRIVACY}
+{ma_next(B2, 'Catch the wound at home, before it becomes a claim', '1.8 MB')}
+{MA_SOURCES([(1, SRC_JAMA20), (2, SRC_RICE), (3, SRC_BRENNAN), (4, SRC_CREAGER), (5, SRC_CARTER)])}
+<script src="assets/flow.js"></script>
+""")
+
+
     # ---------- PRESSURE ULCER STUDY
     page('pressure-ulcer-study', 'Pressure ulcer study: 78.9% fewer full-thickness HAPIs | Wound Solutions AI',
          'Evaluating a hybrid approach to wound management and risk prevention in a 236-bed long-term acute care hospital, 2017 to 2024.', '''
@@ -1448,7 +1609,7 @@ def build():
       <tbody>
         <tr><td><a href="https://files.constantcontact.com/fca5db7d701/0dcf9608-2512-4725-a3ec-d53a33dbae32.pdf">CNA Aging Services, 12th ed.</a></td><td class="num">22.2% of closed claims</td><td>$261,678 SNF; $330,196 assisted living</td></tr>
         <tr><td><a href="https://www.wtwco.com/en-us/insights/2025/06/senior-living-claims-benchmarking-study-2025">WTW 2025</a></td><td class="num">20% of total losses</td><td>$145 per exposure</td></tr>
-        <tr><td><a href="https://allyouneed.libertymutual.com/wp-content/uploads/2025/05/67-5938_SeniorCareClaimsStudy_FINAL.pdf">Liberty Mutual 2025</a></td><td class="num">16.3% of injury types</td><td>$201.9K per pressure ulcer or skin claim</td></tr>
+        <tr><td>Liberty Mutual/Ironshore, 2025 Senior Care Claims Study</td><td class="num">16.3% of injury types</td><td>$201.9K per pressure ulcer or skin claim</td></tr>
         <tr><td><a href="https://hcp.hms.harvard.edu/publication/relationship-between-quality-care-and-negligence-litigation-nursing-homes">Studdert et al., NEJM 2011</a></td><td class="num">15.9% of lawsuits</td><td></td></tr>
       </tbody>
     </table>
@@ -1487,7 +1648,7 @@ def build():
       <li id="ref-3"><a href="https://hcp.hms.harvard.edu/publication/relationship-between-quality-care-and-negligence-litigation-nursing-homes">Studdert et al., <i>NEJM</i>, 2011</a> (4,716 claims, 1,465 homes, 1998&ndash;2006).</li>
       <li id="ref-4"><a href="https://pubmed.ncbi.nlm.nih.gov/16137292/">Voss et al., Long-term care liability for pressure ulcers</a>.</li>
       <li id="ref-5"><a href="https://rti.org/publication/cross-setting-comparison-risk-factors-pressure-injuries-acquired-post-acute-care">RTI / CMS cross-setting pressure injury study</a>.</li>
-      <li id="ref-6"><a href="https://leadingage.org/wp-content/uploads/2026/08/EPIC-Senior-Living_2026-Mid-Year-Market-Review.pdf">EPIC, 2026 Mid-Year Senior Living Market Review</a>.</li>
+      <li id="ref-6"><a href="https://leadingage.org/partners/epic">EPIC, 2026 Senior Living Insurance Market Mid-Year Report</a>.</li>
       <li id="ref-7"><a href="https://www.wtwco.com/en-us/insights/2026/10/insurance-marketplace-realities-2027-senior-living">WTW, Insurance Marketplace Realities 2027: Senior Living</a>.</li>
     </ol>
     <p class="small mt-2">Benchmarks draw on participating providers and cap claims at $1 million, so they understate severe losses. Verdicts are illustrative and may be reduced on appeal. This page is informational and is not legal or insurance advice.</p>
@@ -1554,7 +1715,7 @@ def build():
   </div>
 </section>''')
 
-    with open(os.path.join(OUT, 'assets', 'favicon.svg'), 'w') as f:
+    with open(os.path.join(OUT, 'assets', 'favicon.svg'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(MARK.replace('class="brand-mark" ', 'xmlns="http://www.w3.org/2000/svg" '))
 
 if __name__ == '__main__':

@@ -46,7 +46,7 @@
   });
 
   // Contact form: no back end yet. Builds an email to the right inbox.
-  // Replace with your form service (Formspree, Netlify Forms, HubSpot) before launch.
+  // Replace with your form service (for example Formspree or HubSpot) before launch.
   var form = document.getElementById('demo-form');
   if (form) {
     form.addEventListener('submit', function (e) {
