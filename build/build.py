@@ -506,15 +506,33 @@ def build():
   </div>
 </section>
 
-<section class="section flow-intro ink home-ink" id="how-it-fits">
-  <div class="wrap">
-    <div class="section-head" style="margin-bottom:2rem">
-      <h2>One wound, one record, three layers of care</h2>
-      <p class="lede">WoundRounds captures the assessment at the bedside. WoundEye captures it at home, and our workflow agents put it on the specialist&rsquo;s worklist. Certified wound specialists review every high-risk wound.</p>
-    </div>
+<section class="mort" id="mortality" aria-labelledby="mort-title">
+  <img class="mort-img" src="assets/img/family-nurse-1400.webp" srcset="assets/img/family-nurse-800.webp 800w, assets/img/family-nurse-1400.webp 1400w, assets/img/family-nurse-2400.webp 2400w" sizes="(min-width: 1000px) 62vw, 100vw" alt="" width="2400" height="1600" loading="lazy">
+  <div class="wrap mort-head">
+    <p class="mort-kicker">As serious as cancer</p>
+    <h2 id="mort-title">A foot ulcer is not a minor problem</h2>
+    <p class="mort-lede">A pooled analysis of studies published since 2007 found that five-year mortality after a diabetic foot ulcer matches the average across all cancers, and is higher still after amputation.<sup class="fn"><a href="#mort-src">1</a></sup></p>
   </div>
-  <div class="wrap flow-wide">
-    {FLOW_WIDGET}
+  <div class="wrap mort-body">
+    <div class="mort-finding">
+      <div class="mort-num">56.6%</div>
+      <p>of people die within five years of a major amputation.<sup class="fn"><a href="#mort-src">1</a></sup></p>
+      <p class="mort-small">Prevention, early detection and consistent follow-up are where outcomes are decided.</p>
+    </div>
+    <figure class="mort-chart" aria-labelledby="mort-chart-cap">
+      <p class="mort-chart-title" id="mort-chart-cap">Five-year mortality, %</p>
+      <ul class="mort-bars">
+        <li><span class="label">Breast cancer</span><span class="track"><span class="fill" style="width:9%"></span></span><span class="val">9.0</span></li>
+        <li class="foot"><span class="label">Charcot foot</span><span class="track"><span class="fill" style="width:29%"></span></span><span class="val">29.0</span></li>
+        <li class="foot"><span class="label">Diabetic foot ulcer</span><span class="track"><span class="fill" style="width:30.5%"></span></span><span class="val">30.5</span></li>
+        <li><span class="label">All cancers (pooled)</span><span class="track"><span class="fill" style="width:31%"></span></span><span class="val">31.0</span></li>
+        <li class="foot"><span class="label">Minor amputation</span><span class="track"><span class="fill" style="width:46.2%"></span></span><span class="val">46.2</span></li>
+        <li class="foot"><span class="label">Major amputation</span><span class="track"><span class="fill" style="width:56.6%"></span></span><span class="val">56.6</span></li>
+        <li><span class="label">Lung cancer</span><span class="track"><span class="fill" style="width:80%"></span></span><span class="val">80.0</span></li>
+      </ul>
+      <div class="mort-key"><span><i class="k-foot"></i>Diabetic foot complications</span><span><i class="k-cancer"></i>Cancer</span></div>
+      <figcaption class="mort-source" id="mort-src">1. Source: Armstrong DG, Swerdlow MA, Armstrong AA, et al. Five year mortality and direct costs of care for people with diabetic foot complications are comparable to cancer. <i>J Foot Ankle Res.</i> 2020;13:16. <a href="https://doi.org/10.1186/s13047-020-00383-2"{EXT}>doi:10.1186/s13047-020-00383-2</a></figcaption>
+    </figure>
   </div>
 </section>
 
@@ -634,7 +652,7 @@ def build():
     </div>
   </div>
 </section>
-<section class="section" style="padding-top:2.5rem">
+<section class="section ink home-ink" style="padding-top:2.5rem">
   <div class="wrap flow-wide">
     {FLOW_WIDGET}
   </div>
